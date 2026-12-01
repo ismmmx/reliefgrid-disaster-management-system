@@ -1,4 +1,4 @@
-# ReliefGrid - Flood Relief & Disaster Management System 🚨
+# ReliefGrid - Disaster Management System 🚨 
 
 **Course:** CSC 3215: Web Technologies | **Group:** 4  
 **Institution:** Department of Computer Science & Engineering (CSE), American International University-Bangladesh (AIUB)  
