@@ -1,4 +1,4 @@
-<?php include "../control/login_control.php"; ?>
+<?php include __DIR__ . "/../control/login_control.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,11 +25,10 @@
                <h2>User Account Login</h2>
                <p>Select your assigned role and enter credentials to access dashboard</p>
            </div>
-           <form name="loginForm" id="loginForm" action="" method="post"
-                 onsubmit="return validateLogin()" onreset="clearLoginErrors()" class="login-form" novalidate>
+           <form name="loginForm" id="loginForm" action="" method="post" onreset="clearLoginErrors()" class="login-form" novalidate>
                <div class="form-group">
                    <label for="email">User Email Address</label>
-                   <input type="email" id="email" name="email" placeholder="name@domain.com" value="<?php echo htmlspecialchars($email); ?>">
+                   <input type="email" id="email" name="email" placeholder="name@domain.com">
                    <span id="emailError" class="error-msg" style="color: red;"><?php echo $emailError; ?></span>
                </div>
                <div class="form-group">
@@ -41,10 +40,10 @@
                    <label for="role">System Access Role</label>
                    <select id="role" name="role">
                        <option value="">-- Select Your System Role --</option>
-                       <option value="admin" <?php if ($role == "admin") echo "selected"; ?>>System Admin</option>
-                       <option value="shelter" <?php if ($role == "shelter") echo "selected"; ?>>Shelter & Volunteer Manager</option>
-                       <option value="inventory" <?php if ($role == "inventory") echo "selected"; ?>>Relief Inventory Handler</option>
-                       <option value="emergency" <?php if ($role == "emergency") echo "selected"; ?>>Emergency Requester / Victim</option>
+                       <option value="admin">System Admin</option>
+                       <option value="shelter">Shelter & Volunteer Manager</option>
+                       <option value="inventory">Relief Inventory Handler</option>
+                       <option value="emergency">Emergency Requester / Victim</option>
                    </select>
                    <span id="roleError" class="error-msg" style="color: red;"><?php echo $roleError; ?></span>
                </div>
