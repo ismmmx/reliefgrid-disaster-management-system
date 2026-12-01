@@ -1,6 +1,6 @@
 <div align="center">
 
-# ReliefGrid - Flood Relief & Disaster Management System 🚨
+# ReliefGrid - Disaster Management System 🚨
 
 **A centralized, role-based web platform for flood relief coordination, shelter tracking, resource inventory, and emergency rescue management—developed by a four-member team using an MVC-inspired modular architecture.**
 
