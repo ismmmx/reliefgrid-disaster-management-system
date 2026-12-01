@@ -1,11 +1,12 @@
 <div align="center">
 
-# ReliefGrid - Disaster Management System 🚨
+# 🚨 ReliefGrid — Disaster Management System
+### Flood Relief & Emergency Response Coordination Platform
 
 **A centralized, role-based web platform for flood relief coordination, shelter tracking, resource inventory, and emergency rescue management—developed by a four-member team using an MVC-inspired modular architecture.**
 
 ![Type](https://img.shields.io/badge/Type-Academic%20Course%20Project-0d6efd?style=flat-square)
-![Course](https://img.shields.io/badge/Course-CSC%203215%20%7C%20Group%204-0a58ca?style=flat-square)
+![Course](https://img.shields.io/badge/Course-CSC%203215%20%7C%20Group%2003-0a58ca?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-MVC%20Modular-198754?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20JS-e34f26?style=flat-square)
 ![Backend](https://img.shields.io/badge/Backend-PHP%208%2B%20(XAMPP)-777bb4?style=flat-square)
@@ -41,9 +42,9 @@ During severe flood crises in Bangladesh, relief operations often suffer from fr
 
 ## Overview
 
-**ReliefGrid - Flood Relief & Disaster Management System** is developed for **CSC 3215: Web Technologies (Group 4)** at the **Department of Computer Science & Engineering, American International University-Bangladesh (AIUB)**.
+**ReliefGrid — Flood Relief & Disaster Management System** is developed for **CSC 3215: Web Technologies (Group 03)** at the **Department of Computer Science & Engineering, American International University-Bangladesh (AIUB)**.
 
-The project transitions from static frontend prototypes into a structured **MVC-inspired PHP web application** (`control/`, `css/`, `images/`, `js/`, `uploads/`, `view/`, and root `index.php`) where every user module resides in its own dedicated subfolder (`admin/`, `shelter/`, `inventory/`, `emergency/`).
+The project implements a structured **MVC-inspired PHP web application** (`control/`, `css/`, `images/`, `js/`, `uploads/`, `view/`, and root `index.php`) where every user module resides in its own dedicated subfolder (`admin/`, `shelter/`, `inventory/`, `emergency/`).
 
 ---
 
@@ -91,7 +92,7 @@ The project transitions from static frontend prototypes into a structured **MVC-
 - **Centralized Department Hub (`view/home.php`):** Responsive portal cards linking directly to each department's registration page, paired with an interactive JavaScript role-permission inspector (`onchange` / `onclick`) and national disaster helpline banner (`1090 / 999`).
 - **Role-Based System Login (`view/login.php` & `control/login_control.php`):** Validates user email, password length, and authorized system role (`admin`, `shelter`, `inventory`, `emergency`) before routing to `view/submit.php`.
 - **System Admin Registration (`view/admin/admin_registration.php` & `control/admin/admin_registration_control.php`):** Full 11-field registration workflow featuring age verification (`18+`), Bangladeshi phone format check (`01XXXXXXXXX`), `ADMIN` prefix authorization token validation, and MIME-verified identity proof upload (`PDF`, `JPG`, `PNG`) saved to `uploads/admin/`.
-- **Input Sanitization & Retention:** Preserves user-entered values on validation failure using `trim()` and `htmlspecialchars()` while displaying clear inline error messages.
+- **Clean Server-Side Error Reporting:** Sanitizes inputs with `trim()` and renders clear inline PHP error messages next to invalid fields.
 
 ---
 
