@@ -34,4 +34,3 @@ if (isset($_POST["submit"])) {
         header("Location: ../view/submit.php");
     }
 }
-?>

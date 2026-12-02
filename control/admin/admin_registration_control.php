@@ -1,7 +1,7 @@
 <?php
 $nameError = $emailError = $phoneError = $dobError = $passwordError =
-$confirmPasswordError = $regionError = $genderError = $secretKeyError =
-$fileError = $addressError = $hasError = "";
+    $confirmPasswordError = $regionError = $genderError = $secretKeyError =
+    $fileError = $addressError = $hasError = "";
 
 if (isset($_POST["submit"])) {
     $fullname = trim($_POST["fullname"] ?? "");
@@ -122,4 +122,3 @@ if (isset($_POST["submit"])) {
         header("Location: ../submit.php");
     }
 }
-?>
