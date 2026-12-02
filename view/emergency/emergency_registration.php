@@ -32,7 +32,7 @@
             </div>
 
             <form name="emergencyForm" id="emergencyForm" action="../../login.html" method="POST"
-                  onsubmit="return validateEmergencyForm()" onreset="clearEmergencyErrors()" class="emergency-form" novalidate>
+                onsubmit="return validateEmergencyForm()" onreset="clearEmergencyErrors()" class="emergency-form" novalidate>
 
                 <!-- Section 1: Personal Credentials & Contact Details -->
                 <div class="form-section">

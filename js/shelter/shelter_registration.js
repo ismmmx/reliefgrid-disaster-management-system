@@ -1,4 +1,3 @@
-
 function nameerrorfunc() {
     let fullname = document.getElementById("fullname").value;
 
@@ -16,7 +15,8 @@ function emailerrorfunc() {
     let email = document.getElementById("email").value;
 
     if (email === "" || !email.includes("@")) {
-        document.getElementById("emailerror").innerHTML = "Enter a valid email address";
+        document.getElementById("emailerror").innerHTML =
+            "Enter a valid email address";
         document.getElementById("emailerror").style.color = "red";
         return false;
     } else {
@@ -29,7 +29,8 @@ function phonefunc() {
     let phone = document.getElementById("phone").value;
 
     if (phone === "" || phone.length !== 11) {
-        document.getElementById("phoneerror").innerHTML = "Enter valid phone number (11 digits)";
+        document.getElementById("phoneerror").innerHTML =
+            "Enter valid phone number (11 digits)";
         document.getElementById("phoneerror").style.color = "red";
         return false;
     } else {
@@ -42,7 +43,8 @@ function passcheckfunc() {
     let password = document.getElementById("password").value;
 
     if (password === "" || password.length < 8) {
-        document.getElementById("passerror").innerHTML = "Password required (min 8 chars)";
+        document.getElementById("passerror").innerHTML =
+            "Password required (min 8 chars)";
         document.getElementById("passerror").style.color = "red";
         return false;
     } else {
@@ -55,7 +57,8 @@ function shelternamefunc() {
     let sheltername = document.getElementById("shelter_name").value;
 
     if (sheltername === "") {
-        document.getElementById("shelternameerror").innerHTML = "Shelter name required";
+        document.getElementById("shelternameerror").innerHTML =
+            "Shelter name required";
         document.getElementById("shelternameerror").style.color = "red";
         return false;
     } else {
@@ -68,7 +71,8 @@ function capacityfunc() {
     let capacity = document.getElementById("capacity").value;
 
     if (capacity === "" || capacity < 10 || capacity > 10000) {
-        document.getElementById("capacityerror").innerHTML = "Capacity must be between 10 and 10000";
+        document.getElementById("capacityerror").innerHTML =
+            "Capacity must be between 10 and 10000";
         document.getElementById("capacityerror").style.color = "red";
         return false;
     } else {
@@ -81,7 +85,8 @@ function addressfunc() {
     let address = document.getElementById("shelter_address").value;
 
     if (address === "") {
-        document.getElementById("addresserror").innerHTML = "Shelter address required";
+        document.getElementById("addresserror").innerHTML =
+            "Shelter address required";
         document.getElementById("addresserror").style.color = "red";
         return false;
     } else {
@@ -104,7 +109,6 @@ function typefunc() {
 }
 
 function validation() {
-
     let isNameValid = nameerrorfunc();
     let isEmailValid = emailerrorfunc();
     let isPhoneValid = phonefunc();
@@ -114,17 +118,17 @@ function validation() {
     let isAddressValid = addressfunc();
     let isTypeValid = typefunc();
 
-    if (isNameValid === false ||
+    if (
+        isNameValid === false ||
         isEmailValid === false ||
         isPhoneValid === false ||
         isPassValid === false ||
         isShelterNameValid === false ||
         isCapacityValid === false ||
         isAddressValid === false ||
-        isTypeValid === false) {
-
+        isTypeValid === false
+    ) {
         return false;
-
     } else {
         return true;
     }

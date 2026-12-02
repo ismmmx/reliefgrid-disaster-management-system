@@ -38,7 +38,7 @@ function validateLogin() {
         isValid = false;
     }
 
-    // Check password 
+    // Check password
     if (password === "") {
         let err = document.getElementById("passwordError");
         err.innerHTML = "Password field cannot be empty";

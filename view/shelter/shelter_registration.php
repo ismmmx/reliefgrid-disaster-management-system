@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="shelter_registration.css">
 </head>
+
 <body>
 
     <table border="1" width="100%" cellpadding="10">
@@ -44,13 +45,13 @@
                     <td><label for="fullname">Full Name:</label></td>
                     <td>
                         <input type="text" id="fullname" name="fullname"
-                        placeholder="Enter full name" required>
+                            placeholder="Enter full name" required>
                     </td>
 
                     <td><label for="email">Email Address:</label></td>
                     <td>
                         <input type="email" id="email" name="email"
-                        placeholder="example@domain.com" required>
+                            placeholder="example@domain.com" required>
                     </td>
                 </tr>
 
@@ -58,13 +59,13 @@
                     <td><label for="phone">Phone Number:</label></td>
                     <td>
                         <input type="tel" id="phone" name="phone"
-                        placeholder="017XXXXXXXX" required>
+                            placeholder="017XXXXXXXX" required>
                     </td>
 
                     <td><label for="password">Password:</label></td>
                     <td>
                         <input type="password" id="password" name="password"
-                        placeholder="Create password" minlength="8" required>
+                            placeholder="Create password" minlength="8" required>
                     </td>
                 </tr>
             </table>
@@ -81,13 +82,13 @@
                     <td><label for="shelter_name">Shelter Name:</label></td>
                     <td>
                         <input type="text" id="shelter_name" name="shelter_name"
-                        placeholder="e.g. Central Community Shelter" required>
+                            placeholder="e.g. Central Community Shelter" required>
                     </td>
 
                     <td><label for="capacity">Shelter Capacity:</label></td>
                     <td>
                         <input type="number" id="capacity" name="capacity"
-                        min="10" max="10000" placeholder="e.g. 500" required>
+                            min="10" max="10000" placeholder="e.g. 500" required>
                     </td>
                 </tr>
 
@@ -95,7 +96,7 @@
                     <td><label for="shelter_address">Shelter Location / Address:</label></td>
                     <td colspan="3">
                         <input type="text" id="shelter_address" name="shelter_address"
-                        placeholder="Enter full street/area details" required>
+                            placeholder="Enter full street/area details" required>
                     </td>
                 </tr>
 
@@ -150,4 +151,5 @@
     </table>
 
 </body>
+
 </html>

@@ -1,4 +1,3 @@
-
 function clearEmergencyErrors() {
     let errorIds = [
         "nameError",
@@ -11,7 +10,7 @@ function clearEmergencyErrors() {
         "urgencyError",
         "statusError",
         "aidError",
-        "regSuccess"
+        "regSuccess",
     ];
 
     for (let i = 0; i < errorIds.length; i++) {
@@ -30,7 +29,7 @@ function clearEmergencyErrors() {
         "confirm_password",
         "location",
         "familysize",
-        "urgency"
+        "urgency",
     ];
 
     for (let j = 0; j < inputIds.length; j++) {
@@ -46,7 +45,7 @@ function validateEmergencyForm() {
     // 1. Reset previous errors first
     clearEmergencyErrors();
 
-    // 2. Retrieve form values into variables 
+    // 2. Retrieve form values into variables
     let fullname = document.getElementById("fullname").value.trim();
     let phone = document.getElementById("phone").value.trim();
     let email = document.getElementById("email").value.trim();
@@ -58,7 +57,7 @@ function validateEmergencyForm() {
 
     let isValid = true;
 
-    // 3. Regular Expressions 
+    // 3. Regular Expressions
     let namePattern = /^[A-Za-z\s.]+$/;
     let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     let phonePattern = /^01[0-9]{9}$/;
@@ -121,7 +120,8 @@ function validateEmergencyForm() {
         isValid = false;
     } else if (password.length < 6 || !numberPattern.test(password)) {
         let err = document.getElementById("passwordError");
-        err.innerHTML = "Password is too weak (min 6 chars with at least 1 number)";
+        err.innerHTML =
+            "Password is too weak (min 6 chars with at least 1 number)";
         err.style.color = "red";
         document.getElementById("password").style.border = "2px solid red";
         isValid = false;
@@ -132,13 +132,15 @@ function validateEmergencyForm() {
         let err = document.getElementById("confirmPasswordError");
         err.innerHTML = "Please confirm your password";
         err.style.color = "red";
-        document.getElementById("confirm_password").style.border = "2px solid red";
+        document.getElementById("confirm_password").style.border =
+            "2px solid red";
         isValid = false;
     } else if (password !== confirmPassword) {
         let err = document.getElementById("confirmPasswordError");
         err.innerHTML = "Passwords do not match";
         err.style.color = "red";
-        document.getElementById("confirm_password").style.border = "2px solid red";
+        document.getElementById("confirm_password").style.border =
+            "2px solid red";
         isValid = false;
     }
 
@@ -153,7 +155,8 @@ function validateEmergencyForm() {
         isValid = false;
     } else if (location.length < 5 || !locationPattern.test(location)) {
         let err = document.getElementById("locationError");
-        err.innerHTML = "Enter a specific location (min 5 chars, letters & numbers)";
+        err.innerHTML =
+            "Enter a specific location (min 5 chars, letters & numbers)";
         err.style.color = "red";
         document.getElementById("location").style.border = "2px solid red";
         isValid = false;
@@ -223,9 +226,12 @@ function validateEmergencyForm() {
 
     // 5. Success Message Display using innerHTML only
     let successBox = document.getElementById("regSuccess");
-    successBox.innerHTML = "Registration Successful! Emergency rescue request logged.";
+    successBox.innerHTML =
+        "Registration Successful! Emergency rescue request logged.";
     successBox.style.color = "green";
-    console.log("Emergency Request Registered for: " + fullname + " at " + location);
+    console.log(
+        "Emergency Request Registered for: " + fullname + " at " + location,
+    );
 
     return true;
 }

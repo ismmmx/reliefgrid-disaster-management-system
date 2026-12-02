@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ReliefGrid - Inventory Handler Registration</title>
     <link rel="stylesheet" href="inventory_registration.css">
 </head>
+
 <body>
 
     <table border="1" width="100%" cellpadding="10">
@@ -22,7 +24,7 @@
     <table border="1" width="100%" cellpadding="8">
         <tr>
             <td align="center">
-                <a href="../../index.html"><button type="button">Go to Home Page</button></a> | 
+                <a href="../../index.html"><button type="button">Go to Home Page</button></a> |
                 <a href="../../login.html"><button type="button">Go to Login Page</button></a>
             </td>
         </tr>
@@ -31,26 +33,26 @@
     <br>
 
     <form action="../../login.html" method="POST" onsubmit="return validation()">
-        
+
         <fieldset>
             <legend><b>1. Personal & Contact Details</b></legend>
             <br>
             <table border="0" cellpadding="8" align="center" width="90%">
                 <tr>
                     <td><label for="fullname">Full Name:</label></td>
-                    <td><input type="text" id="fullname" name="fullname" placeholder="e.g. Sanjida Affrin "  onkeyup="nameerrorfunc()"><br>
+                    <td><input type="text" id="fullname" name="fullname" placeholder="e.g. Sanjida Affrin " onkeyup="nameerrorfunc()"><br>
                         <small id="nameerror"></small>
                     </td>
-                    
+
                     <td><label for="dob">Date of Birth:</label></td>
-                    <td><input type="date" id="dob" name="dob"  onchange="dobfunc()"><br>
+                    <td><input type="date" id="dob" name="dob" onchange="dobfunc()"><br>
                         <small id="doberror"></small>
                     </td>
                 </tr>
                 <tr>
                     <td><label for="gender">Gender:</label></td>
                     <td>
-                        <select id="gender" name="gender"  onchange="genderfunc()">
+                        <select id="gender" name="gender" onchange="genderfunc()">
                             <option value="" disabled selected>-- Select Gender --</option>
                             <option value="male">Male</option>
                             <option value="female">Female</option>
@@ -62,7 +64,7 @@
 
                     <td><label for="religion">Religion:</label></td>
                     <td>
-                        <select id="religion" name="religion"  onchange="religionfunc()">
+                        <select id="religion" name="religion" onchange="religionfunc()">
                             <option value="" disabled selected>-- Select Religion --</option>
                             <option value="islam">Islam</option>
                             <option value="hinduism">Hinduism</option>
@@ -76,7 +78,7 @@
                 <tr>
                     <td><label for="blood_group">Blood Group:</label></td>
                     <td>
-                        <select id="blood_group" name="blood_group"  onchange="bloodfunc()">
+                        <select id="blood_group" name="blood_group" onchange="bloodfunc()">
                             <option value="" disabled selected>-- Select Blood Group --</option>
                             <option value="A+">A+</option>
                             <option value="A-">A-</option>
@@ -97,7 +99,7 @@
                 </tr>
                 <tr>
                     <td><label for="nid">NID / National ID:</label></td>
-                    <td colspan="3"><input type="text" id="nid" name="nid" placeholder="Enter NID Number"  onkeyup="nidfunc()">
+                    <td colspan="3"><input type="text" id="nid" name="nid" placeholder="Enter NID Number" onkeyup="nidfunc()">
                         <small id="niderror"></small>
                     </td>
                 </tr>
@@ -112,21 +114,21 @@
             <table border="0" cellpadding="8" align="center" width="90%">
                 <tr>
                     <td><label for="empid">Employee / Staff ID:</label></td>
-                    <td><input type="text" id="empid" name="empid" placeholder="e.g. INV-2026-001"  onkeyup="empidfunc()"><br>
+                    <td><input type="text" id="empid" name="empid" placeholder="e.g. INV-2026-001" onkeyup="empidfunc()"><br>
                         <small id="empiderror"></small>
                     </td>
-                    
+
                     <td><label for="warehouse">Assigned Warehouse:</label></td>
-                    <td><input type="text" id="warehouse" name="warehouse" placeholder="e.g. Central Warehouse, Sylhet"  onkeyup="warehousefunc()"><br>
+                    <td><input type="text" id="warehouse" name="warehouse" placeholder="e.g. Central Warehouse, Sylhet" onkeyup="warehousefunc()"><br>
                         <small id="warehouseerror"></small>
                     </td>
                 </tr>
                 <tr>
                     <td><label for="region">Assigned District / Division:</label></td>
-                    <td><input type="text" id="region" name="region" placeholder="e.g. Sylhet Sadar"  onkeyup="regionfunc()"><br>
+                    <td><input type="text" id="region" name="region" placeholder="e.g. Sylhet Sadar" onkeyup="regionfunc()"><br>
                         <small id="regionerror"></small>
                     </td>
-                    
+
                     <td><label for="shift">Duty Shift:</label></td>
                     <td>
                         <select id="shift" name="shift" required>
@@ -147,18 +149,18 @@
             <table border="0" cellpadding="8" align="center" width="90%">
                 <tr>
                     <td><label for="email">User Email Address:</label></td>
-                    <td colspan="3"><input type="email" id="email" name="email" placeholder="example@domain.com"  size="30" onkeyup="emailerrorfunc()"><br>
+                    <td colspan="3"><input type="email" id="email" name="email" placeholder="example@domain.com" size="30" onkeyup="emailerrorfunc()"><br>
                         <small id="emailerror"></small>
                     </td>
                 </tr>
                 <tr>
                     <td><label for="password">Set Password:</label></td>
-                    <td><input type="password" id="password" name="password" placeholder="Enter password"  onkeyup="passcheckfunc()"><br>
+                    <td><input type="password" id="password" name="password" placeholder="Enter password" onkeyup="passcheckfunc()"><br>
                         <small id="passerror"></small>
                     </td>
 
                     <td><label for="confirm_password">Confirm Password:</label></td>
-                    <td><input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password"  onkeyup="confirmpassfunc()"><br>
+                    <td><input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" onkeyup="confirmpassfunc()"><br>
                         <small id="confirmpasserror"></small>
                     </td>
                 </tr>
@@ -188,4 +190,5 @@
     <script src="inventory_registration.js"></script>
 
 </body>
+
 </html>
