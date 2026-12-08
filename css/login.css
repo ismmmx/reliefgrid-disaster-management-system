@@ -1,25 +1,3 @@
-<<<<<<< HEAD:modules/admin/admin_registration.css
-<<<<<<< HEAD
-h1 {color:red;}
-h2 {color: green;}
-
-legend {color:blueviolet;}
-
-body{background-color: black;}
-
-td{
-    background-color: gray;
-    color:yellow;
-}
-
-input{
-    background-color: aquamarine;
-    color: black;
-=======
-/* Reset & Base Styles */
-=======
-/* Universal reset */
->>>>>>> fff82c5c9aaa3a7eaed6236948fa169c29f70b6f:css/login.css
 * {
     margin: 0;
     padding: 0;
@@ -35,7 +13,6 @@ body {
     min-height: 100vh;
 }
 
-/* Sticky navbar */
 #login-navbar {
     position: sticky;
     top: 0;
@@ -80,7 +57,7 @@ body {
 
 .btn-nav {
     background-color: #0d6efd;
-    color: #ffffff !important;
+    color: #ffffff;
     padding: 0.5rem 1rem;
     border-radius: 6px;
 }
@@ -89,7 +66,6 @@ body {
     background-color: #0b5ed7;
 }
 
-/* Login container and card */
 .login-wrapper {
     flex: 1;
     display: flex;
@@ -121,7 +97,6 @@ body {
     margin-bottom: 1.5rem;
 }
 
-/* Form fields */
 .form-group {
     margin-bottom: 1.25rem;
 }
@@ -174,7 +149,6 @@ body {
     text-align: center;
 }
 
-/* Buttons */
 .button-group {
     display: flex;
     gap: 0.75rem;
@@ -211,7 +185,6 @@ body {
     background-color: #e9ecef;
 }
 
-/* Footer */
 .login-footer {
     margin-top: 2rem;
     padding-top: 1.25rem;
@@ -236,9 +209,4 @@ body {
     text-align: center;
     padding: 1.5rem 1rem;
     font-size: 0.85rem;
-<<<<<<< HEAD:modules/admin/admin_registration.css
->>>>>>> 645b5ce89a6d2bba8f09fefa9d94f0a46c979080
 }
-=======
-}
->>>>>>> fff82c5c9aaa3a7eaed6236948fa169c29f70b6f:css/login.css

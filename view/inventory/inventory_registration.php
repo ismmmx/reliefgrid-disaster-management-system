@@ -1,12 +1,45 @@
-<?php include "../../control/inventory/inventory_registration_control.php"; ?>
+<?php
+$inventoryControllerPath = __DIR__ . "/../../control/inventory/inventory_registration_control.php";
+if (file_exists($inventoryControllerPath)) {
+    include_once $inventoryControllerPath;
+}
+
+$fullname = $fullname ?? "";
+$email = $email ?? "";
+$phone = $phone ?? "";
+$nid = $nid ?? "";
+$empid = $empid ?? "";
+$warehouse = $warehouse ?? "";
+$region = $region ?? "";
+$dob = $dob ?? "";
+$gender = $gender ?? "";
+$religion = $religion ?? "";
+$blood = $blood ?? "";
+
+$nameError = $nameError ?? "";
+$emailError = $emailError ?? "";
+$passwordError = $passwordError ?? "";
+$confirmPassError = $confirmPassError ?? "";
+$phoneError = $phoneError ?? "";
+$nidError = $nidError ?? "";
+$empidError = $empidError ?? "";
+$warehouseError = $warehouseError ?? "";
+$regionError = $regionError ?? "";
+$dobError = $dobError ?? "";
+$genderError = $genderError ?? "";
+$religionError = $religionError ?? "";
+$bloodError = $bloodError ?? "";
+?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory Registration - ReliefGrid</title>
     <link rel="stylesheet" href="../../css/inventory/inventory_registration.css">
 </head>
+
 <body>
 
     <table border="1" width="100%" cellpadding="10">
@@ -41,13 +74,13 @@
                 <tr>
                     <td><label for="fullname">Full Name:</label></td>
                     <td>
-                        <input type="text" id="fullname" name="fullname" placeholder="Enter full name" value="<?php echo $fullname; ?>">
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter full name" value="<?php echo htmlspecialchars($fullname); ?>">
                         <br><span><?php echo $nameError; ?></span>
                     </td>
 
                     <td><label for="email">Email Address:</label></td>
                     <td>
-                        <input type="email" id="email" name="email" placeholder="example@domain.com" value="<?php echo $email; ?>">
+                        <input type="email" id="email" name="email" placeholder="example@domain.com" value="<?php echo htmlspecialchars($email); ?>">
                         <br><span><?php echo $emailError; ?></span>
                     </td>
                 </tr>
@@ -69,13 +102,13 @@
                 <tr>
                     <td><label for="phone">Phone Number:</label></td>
                     <td>
-                        <input type="tel" id="phone" name="phone" placeholder="017XXXXXXXX" value="<?php echo $phone; ?>">
+                        <input type="tel" id="phone" name="phone" placeholder="017XXXXXXXX" value="<?php echo htmlspecialchars($phone); ?>">
                         <br><span><?php echo $phoneError; ?></span>
                     </td>
 
                     <td><label for="nid">NID Number:</label></td>
                     <td>
-                        <input type="text" id="nid" name="nid" placeholder="10-digit NID" value="<?php echo $nid; ?>">
+                        <input type="text" id="nid" name="nid" placeholder="10-digit NID" value="<?php echo htmlspecialchars($nid); ?>">
                         <br><span><?php echo $nidError; ?></span>
                     </td>
                 </tr>
@@ -92,13 +125,13 @@
                 <tr>
                     <td><label for="empid">Employee ID:</label></td>
                     <td>
-                        <input type="text" id="empid" name="empid" placeholder="EMP-XXXX" value="<?php echo $empid; ?>">
+                        <input type="text" id="empid" name="empid" placeholder="EMP-XXXX" value="<?php echo htmlspecialchars($empid); ?>">
                         <br><span><?php echo $empidError; ?></span>
                     </td>
 
                     <td><label for="warehouse">Assigned Warehouse:</label></td>
                     <td>
-                        <input type="text" id="warehouse" name="warehouse" placeholder="Enter warehouse name" value="<?php echo $warehouse; ?>">
+                        <input type="text" id="warehouse" name="warehouse" placeholder="Enter warehouse name" value="<?php echo htmlspecialchars($warehouse); ?>">
                         <br><span><?php echo $warehouseError; ?></span>
                     </td>
                 </tr>
@@ -106,7 +139,7 @@
                 <tr>
                     <td><label for="region">Assigned District / Region:</label></td>
                     <td colspan="3">
-                        <input type="text" id="region" name="region" placeholder="e.g. Dhaka" value="<?php echo $region; ?>">
+                        <input type="text" id="region" name="region" placeholder="e.g. Dhaka" value="<?php echo htmlspecialchars($region); ?>">
                         <br><span><?php echo $regionError; ?></span>
                     </td>
                 </tr>
@@ -123,7 +156,7 @@
                 <tr>
                     <td><label for="dob">Date of Birth:</label></td>
                     <td>
-                        <input type="date" id="dob" name="dob" value="<?php echo $dob; ?>">
+                        <input type="date" id="dob" name="dob" value="<?php echo htmlspecialchars($dob); ?>">
                         <br><span><?php echo $dobError; ?></span>
                     </td>
 
@@ -184,7 +217,7 @@
                         <a href="inventory_registration.php"><button type="button">Clear All Fields</button></a>
                     </td>
                 </tr>
-                
+
             </table>
             <br>
             <p>&copy; 2026 ReliefGrid Disaster Management System | Inventory Module</p>
@@ -195,4 +228,5 @@
     <br>
 
 </body>
+
 </html>
