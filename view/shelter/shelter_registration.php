@@ -1,11 +1,13 @@
 <?php include __DIR__ . "/../../control/shelter/shelter_registration_control.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Shelter Registration Form</title>
     <link rel="stylesheet" href="../../css/shelter/shelter_registration.css">
 </head>
+
 <body>
     <h1>Shelter & Volunteer Registration Form</h1>
     <form action="" method="post" enctype="multipart/form-data" novalidate>
@@ -52,4 +54,5 @@
         </fieldset>
     </form>
 </body>
+
 </html>

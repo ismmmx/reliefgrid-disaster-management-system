@@ -26,10 +26,11 @@ table {
 
 h1 {
     color: #2b6cb0;
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    text-align: center;
     text-transform: uppercase;
 }
 
@@ -80,9 +81,11 @@ td {
 }
 
 label {
+    display: inline-block;
     font-weight: 600;
     color: #4a5568;
     font-size: 15px;
+    margin-bottom: 6px;
 }
 
 input[type="text"],
@@ -113,6 +116,12 @@ select:focus {
     box-shadow: 0 0 8px rgba(49, 130, 206, 0.25);
 }
 
+input[type="file"] {
+    padding: 8px 0;
+    font-size: 14px;
+    color: #2d3748;
+}
+
 input[type="checkbox"],
 input[type="radio"] {
     accent-color: #3182ce;
@@ -121,7 +130,17 @@ input[type="radio"] {
     cursor: pointer;
 }
 
-button {
+span {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+button,
+input[type="submit"],
+input[type="reset"] {
     padding: 12px 32px;
     border: none;
     border-radius: 25px;
@@ -129,31 +148,35 @@ button {
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
-    margin: 10px 8px;
+    margin: 10px 8px 0 0;
     letter-spacing: 0.5px;
 }
 
 button[type="submit"],
-button:not([type="reset"]) {
+button:not([type="reset"]),
+input[type="submit"] {
     background: linear-gradient(90deg, #10b981, #059669);
     color: #ffffff;
     box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
 }
 
 button[type="submit"]:hover,
-button:not([type="reset"]):hover {
+button:not([type="reset"]):hover,
+input[type="submit"]:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 22px rgba(16, 185, 129, 0.6);
     background: linear-gradient(90deg, #059669, #047857);
 }
 
-button[type="reset"] {
+button[type="reset"],
+input[type="reset"] {
     background: linear-gradient(90deg, #ef4444, #dc2626);
     color: #ffffff;
     box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
 }
 
-button[type="reset"]:hover {
+button[type="reset"]:hover,
+input[type="reset"]:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 22px rgba(239, 68, 68, 0.6);
     background: linear-gradient(90deg, #dc2626, #b91c1c);
