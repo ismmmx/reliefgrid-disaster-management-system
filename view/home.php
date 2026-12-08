@@ -38,7 +38,7 @@
             </div>
             <div class="card-body">
                 <p>Welcome to <strong>ReliefGrid</strong>. Our system simplifies coordination workflows between field teams, emergency victims, shelter managers, and inventory handlers.</p>
-                <p>Active System Modules: <strong id="moduleList"></strong></p>
+                <p>Active System Modules: <strong id="moduleList">System Admin, Shelter Manager, Inventory Handler, Emergency Victim</strong></p>
             </div>
         </section>
         <section id="register-section" class="card">
@@ -79,25 +79,6 @@
                 </div>
             </div>
         </section>
-        <section id="role-helper" class="card">
-            <div class="card-header">
-                <h3>Check Department Role Responsibilities</h3>
-            </div>
-            <div class="card-body">
-                <label for="roleSelect" class="helper-label">Select a user category to view permissions:</label>
-                <div class="helper-controls">
-                    <select id="roleSelect" class="helper-select" onchange="showRoleDetails()">
-                        <option value="">-- Choose a Category --</option>
-                        <option value="admin">System Admin</option>
-                        <option value="shelter">Shelter Manager</option>
-                        <option value="inventory">Inventory Handler</option>
-                        <option value="emergency">Emergency Victim</option>
-                    </select>
-                    <button type="button" class="btn btn-check" onclick="showRoleDetails()">Show Details</button>
-                </div>
-                <p id="roleInfoMessage" class="info-message"></p>
-            </div>
-        </section>
         <div class="hotline-banner">
             <span class="hotline-icon">🚨</span>
             <div class="hotline-text">
@@ -110,7 +91,6 @@
         <p>© 2026 ReliefGrid Team | Group 4 (CSC 3215 Web Tech Project)</p>
         <p>Department of CSE, AIUB</p>
     </footer>
-    <script src="../js/index.js"></script>
 </body>
 
 </html>
