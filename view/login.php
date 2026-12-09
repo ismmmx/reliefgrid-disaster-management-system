@@ -27,10 +27,10 @@
                 <h2>User Account Login</h2>
                 <p>Select your assigned role and enter credentials to access dashboard</p>
             </div>
-            <form name="loginForm" id="loginForm" action="" method="post" onreset="clearLoginErrors()" class="login-form" novalidate>
+            <form name="loginForm" id="loginForm" action="" method="post" class="login-form" novalidate>
                 <div class="form-group">
                     <label for="email">User Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="name@domain.com">
+                    <input type="email" id="email" name="email" placeholder="name@domain.com" value="<?php echo htmlspecialchars($email); ?>">
                     <span id="emailError" class="error-msg" style="color: red;"><?php echo $emailError; ?></span>
                 </div>
                 <div class="form-group">
@@ -42,10 +42,10 @@
                     <label for="role">System Access Role</label>
                     <select id="role" name="role">
                         <option value="">-- Select Your System Role --</option>
-                        <option value="admin">System Admin</option>
-                        <option value="shelter">Shelter & Volunteer Manager</option>
-                        <option value="inventory">Relief Inventory Handler</option>
-                        <option value="emergency">Emergency Requester / Victim</option>
+                        <option value="admin" <?php echo ($role === "admin") ? "selected" : ""; ?>>System Admin</option>
+                        <option value="shelter" <?php echo ($role === "shelter") ? "selected" : ""; ?>>Shelter & Volunteer Manager</option>
+                        <option value="inventory" <?php echo ($role === "inventory") ? "selected" : ""; ?>>Relief Inventory Handler</option>
+                        <option value="emergency" <?php echo ($role === "emergency") ? "selected" : ""; ?>>Emergency Requester / Victim</option>
                     </select>
                     <span id="roleError" class="error-msg" style="color: red;"><?php echo $roleError; ?></span>
                 </div>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="button-group">
                     <button type="submit" name="submit" class="btn btn-primary">Login to Account</button>
-                    <button type="reset" class="btn btn-outline">Clear</button>
+                    <button type="submit" name="clear" class="btn btn-outline">Clear</button>
                 </div>
                 <p id="loginSuccess" class="success-msg"></p>
             </form>
@@ -70,7 +70,6 @@
     <footer class="footer">
         <p>© 2026 ReliefGrid Disaster Management System | Group 4 (CSC 3215)</p>
     </footer>
-    <script src="../js/login.js"></script>
 </body>
 
 </html>
