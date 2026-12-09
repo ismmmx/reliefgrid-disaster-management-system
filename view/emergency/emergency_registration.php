@@ -1,12 +1,14 @@
 <?php include __DIR__ . "/../../control/emergency/emergency_registration_control.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ReliefGrid - Emergency Request Victim Registration</title>
     <link rel="stylesheet" href="../../css/emergency/emergency_registration.css">
 </head>
+
 <body>
 
     <header id="emergency-navbar">
@@ -141,4 +143,5 @@
     </footer>
 
 </body>
+
 </html>

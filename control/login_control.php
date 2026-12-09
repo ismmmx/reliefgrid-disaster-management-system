@@ -1,10 +1,14 @@
 <?php
 $emailError = $passwordError = $roleError = $hasError = "";
+$email = $role = "";
 
-if (isset($_POST["submit"])) {
+if (isset($_POST["clear"])) {
+    $emailError = $passwordError = $roleError = $hasError = "";
+    $email = $role = "";
+} elseif (isset($_POST["submit"])) {
     $email = trim($_POST["email"] ?? "");
     $password = $_POST["password"] ?? "";
-    $role = $_POST["role"] ?? "";
+    $role = trim($_POST["role"] ?? "");
 
     if (empty($email)) {
         $emailError = "Email is required.";
@@ -31,6 +35,7 @@ if (isset($_POST["submit"])) {
     }
 
     if (empty($hasError)) {
-        header("Location: ../view/submit.php");
+        header("Location: submit.php");
+        exit();
     }
 }
