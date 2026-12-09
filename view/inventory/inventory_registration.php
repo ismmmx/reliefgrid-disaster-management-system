@@ -1,4 +1,30 @@
-<?php include "../../control/inventory/inventory_registration_control.php"; ?>
+<?php
+include "../../control/inventory/inventory_registration_control.php";
+$fullname = $fullname ?? "";
+$email = $email ?? "";
+$phone = $phone ?? "";
+$nid = $nid ?? "";
+$empid = $empid ?? "";
+$warehouse = $warehouse ?? "";
+$region = $region ?? "";
+$dob = $dob ?? "";
+$gender = $gender ?? "";
+$religion = $religion ?? "";
+$blood = $blood ?? "";
+$nameError = $nameError ?? "";
+$emailError = $emailError ?? "";
+$passwordError = $passwordError ?? "";
+$confirmPassError = $confirmPassError ?? "";
+$phoneError = $phoneError ?? "";
+$nidError = $nidError ?? "";
+$empidError = $empidError ?? "";
+$warehouseError = $warehouseError ?? "";
+$regionError = $regionError ?? "";
+$dobError = $dobError ?? "";
+$genderError = $genderError ?? "";
+$religionError = $religionError ?? "";
+$bloodError = $bloodError ?? "";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
