@@ -27,14 +27,12 @@ $bloodError = $bloodError ?? "";
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory Registration - ReliefGrid</title>
     <link rel="stylesheet" href="../../css/inventory/inventory_registration.css">
 </head>
-
 <body>
 
     <table border="1" width="100%" cellpadding="10">
@@ -212,7 +210,6 @@ $bloodError = $bloodError ?? "";
                         <a href="inventory_registration.php"><button type="button">Clear All Fields</button></a>
                     </td>
                 </tr>
-
             </table>
             <br>
             <p>&copy; 2026 ReliefGrid Disaster Management System | Inventory Module</p>
@@ -223,5 +220,4 @@ $bloodError = $bloodError ?? "";
     <br>
 
 </body>
-
 </html>
