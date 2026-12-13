@@ -183,7 +183,9 @@ textarea {
     border-radius: 6px;
     background-color: #ffffff;
     color: #2d3748;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 input:focus,
