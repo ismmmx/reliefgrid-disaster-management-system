@@ -117,8 +117,12 @@ function regionfunc() {
         document.getElementById("regionerror").style.color = "red";
         return false;
     } else if (!letterPattern.test(region)) {
+<<<<<<< HEAD
+        document.getElementById("regionerror").innerHTML = "District name must contain only characters";
+=======
         document.getElementById("regionerror").innerHTML =
             "District name must contain only characters";
+>>>>>>> e426c4192e083a9d952013ffa0302cf105f410b7
         document.getElementById("regionerror").style.color = "red";
         return false;
     } else {
