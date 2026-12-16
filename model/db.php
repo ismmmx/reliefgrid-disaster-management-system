@@ -101,6 +101,84 @@ class mydb
         return $row;
     }
 
+    public function getAllAdmins($conn)
+    {
+        $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins ORDER BY id DESC");
+        if (!$stmt) {
+            return [];
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = [];
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+            }
+        }
+        $stmt->close();
+        return $rows;
+    }
+
+    public function searchAdminsByKeyword($conn, $keyword, $field = "all")
+    {
+        $like = "%" . $keyword . "%";
+
+        if ($field === "fullname") {
+            $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins WHERE fullname LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("s", $like);
+        } elseif ($field === "email") {
+            $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins WHERE email LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("s", $like);
+        } elseif ($field === "phone") {
+            $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins WHERE phone LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("s", $like);
+        } elseif ($field === "region") {
+            $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins WHERE region LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("s", $like);
+        } elseif ($field === "gender") {
+            $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins WHERE gender LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("s", $like);
+        } elseif ($field === "secret_key") {
+            $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins WHERE secret_key LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("s", $like);
+        } else {
+            $stmt = $conn->prepare("SELECT id, fullname, email, phone, dob, region, gender, secret_key, id_proof, address, created_at FROM admins WHERE fullname LIKE ? OR email LIKE ? OR phone LIKE ? OR region LIKE ? OR gender LIKE ? OR secret_key LIKE ? OR address LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("sssssss", $like, $like, $like, $like, $like, $like, $like);
+        }
+
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = [];
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+            }
+        }
+        $stmt->close();
+        return $rows;
+    }
+
     public function updateAdminByEmail(
         $conn,
         $currentEmail,
@@ -133,6 +211,18 @@ class mydb
             $address,
             $currentEmail
         );
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function deleteAdminByEmail($conn, $email)
+    {
+        $stmt = $conn->prepare("DELETE FROM admins WHERE email = ?");
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("s", $email);
         $success = $stmt->execute();
         $stmt->close();
         return $success;
