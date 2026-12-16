@@ -11,6 +11,9 @@ if (!isset($_SESSION["admin_email"]) || ($_SESSION["role"] ?? "") !== "admin") {
 
 require_once __DIR__ . "/../../model/db.php";
 
+$lastVisitCookie = $_COOKIE["admin_last_visit"] ?? "First visit";
+setcookie("admin_last_visit", date("Y-m-d H:i:s"), time() + 86400, "/");
+
 $mydb = new mydb();
 $connobj = $mydb->openConn();
 
@@ -35,6 +38,34 @@ $gender = $admin["gender"];
 $secret_key = $admin["secret_key"];
 $id_proof = $admin["id_proof"];
 $address = $admin["address"];
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_account"])) {
+    $deleted = $mydb->deleteAdminByEmail($connobj, $currentEmail);
+    $mydb->closeConn($connobj);
+
+    if ($deleted) {
+        $_SESSION = [];
+        if (ini_get("session.use_cookies")) {
+            $params = session_get_cookie_params();
+            setcookie(
+                session_name(),
+                "",
+                time() - 42000,
+                $params["path"],
+                $params["domain"],
+                $params["secure"],
+                $params["httponly"]
+            );
+        }
+        session_destroy();
+        header("Location: ../login.php");
+        exit();
+    } else {
+        $mydb = new mydb();
+        $connobj = $mydb->openConn();
+        $updateError = "Failed to delete administrator account.";
+    }
+}
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update_profile"])) {
     $fullname = trim($_POST["fullname"] ?? "");
@@ -153,7 +184,7 @@ $mydb->closeConn($connobj);
         <div class="registration-card">
             <div class="card-title-bar">
                 <h2>Welcome, <?php echo htmlspecialchars($fullname); ?></h2>
-                <p>Assigned Region: <?php echo htmlspecialchars($region); ?> | Email: <?php echo htmlspecialchars($email); ?></p>
+                <p>Assigned Region: <?php echo htmlspecialchars($region); ?> | Email: <?php echo htmlspecialchars($email); ?> | Last Cookie Visit: <?php echo htmlspecialchars($lastVisitCookie); ?></p>
             </div>
             <div class="admin-form">
                 <?php if ($updateSuccess !== ""): ?>
@@ -165,7 +196,7 @@ $mydb->closeConn($connobj);
 
                 <form action="" method="post" enctype="multipart/form-data" novalidate>
                     <fieldset class="form-fieldset">
-                        <legend>Admin Account & Profile Details</legend>
+                        <legend>Admin Profile & Account Management (Read / Update / Delete)</legend>
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="fullname">Full Name *</label>
@@ -213,25 +244,89 @@ $mydb->closeConn($connobj);
                         </div>
                     </fieldset>
 
-                    <fieldset class="form-fieldset">
-                        <legend>Other Project Portals</legend>
-                        <p>
-                            <a href="../shelter/shelter_registration.php">Shelter Manager Portal</a> |
-                            <a href="../inventory/inventory_registration.php">Inventory Handler Portal</a> |
-                            <a href="../emergency/emergency_registration.php">Emergency Victim Portal</a>
-                        </p>
-                    </fieldset>
-
                     <div class="form-actions">
                         <button type="submit" name="update_profile" class="btn btn-primary">Update Profile</button>
+                        <button type="button" id="openDeleteConfirmBtn" class="btn btn-danger-delete" onclick="toggleDeleteBox(true)">Delete Account</button>
+                    </div>
+
+                    <div id="deleteConfirmBox" style="display: none;">
+                        <h3 style="margin-top: 0; color: #b91c1c;">Confirm Account Deletion</h3>
+                        <p style="margin-bottom: 10px;">Do you really want to delete this administrator account permanently?</p>
+                        <p style="margin: 4px 0;"><strong>Full Name:</strong> <?php echo htmlspecialchars($fullname); ?></p>
+                        <p style="margin: 4px 0;"><strong>Email:</strong> <?php echo htmlspecialchars($email); ?></p>
+                        <p style="margin: 4px 0;"><strong>Phone:</strong> <?php echo htmlspecialchars($phone); ?></p>
+                        <p style="margin: 4px 0;"><strong>Region:</strong> <?php echo htmlspecialchars($region); ?></p>
+                        <p style="margin: 4px 0 14px 0;"><strong>Authorization Token:</strong> <?php echo htmlspecialchars($secret_key); ?></p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button type="submit" name="delete_account" class="btn btn-danger-delete">Yes, Delete Account</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleDeleteBox(false)">No, Keep Account</button>
+                        </div>
                     </div>
                 </form>
+
+                <fieldset class="form-fieldset" style="margin-top: 25px;">
+                    <legend>Live Search & Directory (AJAX + JSON)</legend>
+                    <div class="form-grid" style="margin-bottom: 15px;">
+                        <div class="form-group">
+                            <label for="adminSearchField">Search By Component</label>
+                            <select id="adminSearchField" onchange="loadAdminData()">
+                                <option value="all">All Fields</option>
+                                <option value="fullname">Full Name</option>
+                                <option value="email">Email</option>
+                                <option value="phone">Phone</option>
+                                <option value="region">Region</option>
+                                <option value="gender">Gender</option>
+                                <option value="secret_key">Authorization Token</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminSearchKey">Search Keyword (No Page Reload)</label>
+                            <input type="text" id="adminSearchKey" onkeyup="loadAdminData()" placeholder="Type name, email, phone, region, or token...">
+                        </div>
+                    </div>
+                    <p id="adminSearchStatus" style="margin-bottom: 10px; font-weight: 600;"></p>
+                    <div style="overflow-x: auto;">
+                        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; background: #ffffff;">
+                            <thead>
+                                <tr style="background-color: #f1f5f9;">
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Region</th>
+                                    <th>Gender / Token</th>
+                                    <th>Document</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminSearchResultsBody"></tbody>
+                        </table>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>Other Project Portals</legend>
+                    <div class="portal-links">
+                        <a href="../shelter/shelter_registration.php">Shelter Manager Portal</a>
+                        <a href="../inventory/inventory_registration.php">Inventory Handler Portal</a>
+                        <a href="../emergency/emergency_registration.php">Emergency Victim Portal</a>
+                    </div>
+                </fieldset>
             </div>
         </div>
     </main>
     <footer class="footer">
         <p>&copy; 2026 ReliefGrid Administrator Module</p>
     </footer>
+    <script src="../../js/admin/admin_search.js"></script>
+    <script>
+        function toggleDeleteBox(show) {
+            var box = document.getElementById("deleteConfirmBox");
+            if (!box) {
+                return;
+            }
+            box.style.display = show ? "block" : "none";
+        }
+    </script>
 </body>
 
 </html>
