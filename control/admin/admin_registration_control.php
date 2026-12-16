@@ -5,7 +5,6 @@ require_once __DIR__ . "/../../model/db.php";
 $nameError = $emailError = $phoneError = $dobError = $passwordError =
     $confirmPasswordError = $regionError = $genderError = $secretKeyError =
     $fileError = $addressError = $hasError = "";
-
 $fullname = $email = $phone = $dob = $region = $gender = $secret_key = $address = "";
 
 if (isset($_POST["clear"])) {
@@ -175,11 +174,11 @@ if (isset($_POST["clear"])) {
                     header("Location: ../submit.php");
                     exit();
                 } else {
-                    $addressError = "Failed to save administrator record in database.";
+                    $fileError = "Failed to save administrator record in database.";
                 }
             } else {
                 $mydb->closeConn($connobj);
-                $fileError = "Could not move uploaded file to destination folder.";
+                $fileError = "Could not move uploaded file.";
             }
         }
     }
