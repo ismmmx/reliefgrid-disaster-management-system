@@ -85,7 +85,7 @@
                             <span id="secretKeyError" class="error-msg" style="color: #ff6b6b;"><?php echo $secretKeyError; ?></span>
                         </div>
                         <div class="form-group">
-                            <label for="id_proof">Identity Proof Document (PDF/JPG/PNG) *</label>
+                            <label for="id_proof">Identity Proof Document (PDF/JPG/PNG/AVIF) *</label>
                             <input type="file" id="id_proof" name="id_proof" class="file-input">
                             <span id="fileError" class="error-msg" style="color: #ff6b6b;"><?php echo $fileError; ?></span>
                         </div>
@@ -108,6 +108,7 @@
     <footer class="footer">
         <p>&copy; 2026 ReliefGrid Administrator Module</p>
     </footer>
+    <script src="../../js/admin/admin_registration.js"></script>
 </body>
 
 </html>
