@@ -1,6 +1,9 @@
 <?php
+require_once __DIR__ . "/../../model/db.php";
+
 $nameError = $emailError = $passwordError = $confirmPassError = $phoneError = $nidError = $empidError = $warehouseError = $regionError = $dobError = $genderError = $religionError = $bloodError = $hasError = "";
 $fullname = $email = $phone = $nid = $empid = $warehouse = $region = $dob = $gender = $religion = $blood = "";
+$successMsg = "";
 
 if (isset($_POST["submit"])) {
     $fullname = trim($_POST["fullname"] ?? "");
@@ -113,7 +116,37 @@ if (isset($_POST["submit"])) {
     }
 
     if (empty($hasError)) {
-        header("Location: ../submit.php");
-        exit();
+        $mydb = new mydb();
+        $connobj = $mydb->openConn();
+
+        if ($mydb->inventoryEmailExists($connobj, $email)) {
+            $emailError = "This email is already registered.";
+            $mydb->closeConn($connobj);
+        } else {
+            $inserted = $mydb->insertInventoryHandler(
+                $connobj,
+                $fullname,
+                $email,
+                $password,
+                $phone,
+                $nid,
+                $empid,
+                $warehouse,
+                $region,
+                $dob,
+                $gender,
+                $religion,
+                $blood
+            );
+            $mydb->closeConn($connobj);
+
+            if ($inserted) {
+                header("Location: ../login.php");
+                exit();
+            } else {
+                $emailError = "Registration failed. Please try again.";
+            }
+        }
     }
 }
+?>
