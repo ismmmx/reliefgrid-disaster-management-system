@@ -448,6 +448,203 @@ class mydb
     }
 
     /* END: INVENTORY MODULE */
+    
+    /* START: EMERGENCY MODULE */
+    public function emergencyEmailExists($conn, $email)
+    {
+        $stmt = $conn->prepare("SELECT id FROM emergency_requests WHERE email = ? LIMIT 1");
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exists = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exists;
+    }
+
+    public function insertEmergencyRequest(
+        $conn,
+        $fullname,
+        $phone,
+        $email,
+        $password,
+        $location,
+        $familysize,
+        $urgency,
+        $shelter_status,
+        $emergency_aid,
+        $notes
+    ) {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+        $familyInt = (int) $familysize;
+        $stmt = $conn->prepare(
+            "INSERT INTO emergency_requests (fullname, phone, email, password, location, familysize, urgency, shelter_status, emergency_aid, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        );
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param(
+            "sssssissss",
+            $fullname,
+            $phone,
+            $email,
+            $hashedPassword,
+            $location,
+            $familyInt,
+            $urgency,
+            $shelter_status,
+            $emergency_aid,
+            $notes
+        );
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function checkEmergencyLogin($conn, $email, $password)
+    {
+        $stmt = $conn->prepare("SELECT id, fullname, email, password, location, urgency FROM emergency_requests WHERE email = ? LIMIT 1");
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result && $result->num_rows === 1) {
+            $row = $result->fetch_assoc();
+            $stmt->close();
+            if (password_verify($password, $row["password"])) {
+                return $row;
+            }
+            return false;
+        }
+        $stmt->close();
+        return false;
+    }
+
+    public function getEmergencyByEmail($conn, $email)
+    {
+        $stmt = $conn->prepare("SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE email = ? LIMIT 1");
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = ($result && $result->num_rows === 1) ? $result->fetch_assoc() : false;
+        $stmt->close();
+        return $row;
+    }
+
+    public function getAllEmergencyRequests($conn)
+    {
+        $stmt = $conn->prepare("SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests ORDER BY id DESC");
+        if (!$stmt) {
+            return [];
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = [];
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+            }
+        }
+        $stmt->close();
+        return $rows;
+    }
+
+    public function searchEmergencyByKeyword($conn, $keyword, $field = "all")
+    {
+        $like = "%" . $keyword . "%";
+        $allowedSql = [
+            "fullname" => "SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE fullname LIKE ? ORDER BY id DESC",
+            "phone" => "SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE phone LIKE ? ORDER BY id DESC",
+            "email" => "SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE email LIKE ? ORDER BY id DESC",
+            "location" => "SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE location LIKE ? ORDER BY id DESC",
+            "urgency" => "SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE urgency LIKE ? ORDER BY id DESC",
+            "shelter_status" => "SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE shelter_status LIKE ? ORDER BY id DESC",
+            "emergency_aid" => "SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE emergency_aid LIKE ? ORDER BY id DESC",
+        ];
+
+        if (isset($allowedSql[$field])) {
+            $stmt = $conn->prepare($allowedSql[$field]);
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("s", $like);
+        } else {
+            $stmt = $conn->prepare("SELECT id, fullname, phone, email, location, familysize, urgency, shelter_status, emergency_aid, notes, created_at FROM emergency_requests WHERE fullname LIKE ? OR phone LIKE ? OR email LIKE ? OR location LIKE ? OR urgency LIKE ? OR shelter_status LIKE ? OR emergency_aid LIKE ? ORDER BY id DESC");
+            if (!$stmt) {
+                return [];
+            }
+            $stmt->bind_param("sssssss", $like, $like, $like, $like, $like, $like, $like);
+        }
+
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = [];
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+            }
+        }
+        $stmt->close();
+        return $rows;
+    }
+
+    public function updateEmergencyRequest(
+        $conn,
+        $currentEmail,
+        $fullname,
+        $phone,
+        $email,
+        $location,
+        $familysize,
+        $urgency,
+        $shelter_status,
+        $emergency_aid,
+        $notes
+    ) {
+        $familyInt = (int) $familysize;
+        $stmt = $conn->prepare(
+            "UPDATE emergency_requests SET fullname = ?, phone = ?, email = ?, location = ?, familysize = ?, urgency = ?, shelter_status = ?, emergency_aid = ?, notes = ? WHERE email = ?"
+        );
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param(
+            "ssssisssss",
+            $fullname,
+            $phone,
+            $email,
+            $location,
+            $familyInt,
+            $urgency,
+            $shelter_status,
+            $emergency_aid,
+            $notes,
+            $currentEmail
+        );
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function deleteEmergencyRequest($conn, $email)
+    {
+        $stmt = $conn->prepare("DELETE FROM emergency_requests WHERE email = ?");
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("s", $email);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+    /* END: EMERGENCY MODULE */
 
     public function closeConn($conn)
     {

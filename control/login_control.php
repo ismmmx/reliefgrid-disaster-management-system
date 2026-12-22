@@ -77,7 +77,27 @@ if (isset($_POST["clear"])) {
             } else {
                 $passwordError = "Invalid inventory handler email or password.";
             }
-        } else {
+        } 
+        elseif ($role === "emergency") {
+            $mydb = new mydb();
+            $connobj = $mydb->openConn();
+            $emergencyData = $mydb->checkEmergencyLogin($connobj, $email, $password);
+            $mydb->closeConn($connobj);
+            
+            if ($emergencyData !== false) {
+                $_SESSION["emergency_id"] = $emergencyData["id"];
+                $_SESSION["emergency_name"] = $emergencyData["fullname"];
+                $_SESSION["emergency_email"] = $emergencyData["email"];
+                $_SESSION["emergency_location"] = $emergencyData["location"];
+                $_SESSION["emergency_urgency"] = $emergencyData["urgency"];
+                $_SESSION["role"] = "emergency";
+                header("Location: emergency/emergency_dashboard.php");
+                exit();
+            } else {
+                $passwordError = "Invalid emergency victim email or password.";
+            }
+        } 
+        else {
             header("Location: submit.php");
             exit();
         }

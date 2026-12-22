@@ -65,9 +65,9 @@ function validateEmergencyForm() {
         err.style.color = "red";
         document.getElementById("fullname").style.border = "2px solid red";
         isValid = false;
-    } else if (!namePattern.test(fullname)) {
+    } else if (fullname.length < 3 || !namePattern.test(fullname)) {
         let err = document.getElementById("nameError");
-        err.innerHTML = "Name should contain only letters";
+        err.innerHTML = "Name must be at least 3 characters and contain only letters";
         err.style.color = "red";
         document.getElementById("fullname").style.border = "2px solid red";
         isValid = false;
@@ -158,7 +158,7 @@ function validateEmergencyForm() {
         isValid = false;
     }
 
-    let aidCheckboxes = document.getElementsByName("emergency_aid");
+    let aidCheckboxes = document.getElementsByName("emergency_aid[]");
     let isAidSelected = false;
     for (let k = 0; k < aidCheckboxes.length; k++) {
         if (aidCheckboxes[k].checked) {
@@ -196,18 +196,13 @@ function validateEmergencyForm() {
         isValid = false;
     }
 
-    if (isValid === false) {
+    if (!isValid) {
         return false;
     }
 
     let successBox = document.getElementById("regSuccess");
     if (successBox) {
-<<<<<<< HEAD
         successBox.innerHTML = "Registration Successful! Emergency rescue request logged.";
-=======
-        successBox.innerHTML =
-            "Registration Successful! Emergency rescue request logged.";
->>>>>>> 7f052a7c51c5ee628abea6de100f77cf47f0668d
         successBox.style.color = "green";
     }
 
