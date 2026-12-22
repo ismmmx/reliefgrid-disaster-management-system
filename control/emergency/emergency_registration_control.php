@@ -122,4 +122,7 @@ if (isset($_POST["submit"])) {
         exit();
     }
 }
+<<<<<<< HEAD
 ?>
+=======
+>>>>>>> 7f052a7c51c5ee628abea6de100f77cf47f0668d

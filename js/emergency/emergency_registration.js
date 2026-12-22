@@ -202,7 +202,12 @@ function validateEmergencyForm() {
 
     let successBox = document.getElementById("regSuccess");
     if (successBox) {
+<<<<<<< HEAD
         successBox.innerHTML = "Registration Successful! Emergency rescue request logged.";
+=======
+        successBox.innerHTML =
+            "Registration Successful! Emergency rescue request logged.";
+>>>>>>> 7f052a7c51c5ee628abea6de100f77cf47f0668d
         successBox.style.color = "green";
     }
 

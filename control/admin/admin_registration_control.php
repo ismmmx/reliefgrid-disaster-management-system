@@ -1,9 +1,18 @@
 <?php
+
+require_once __DIR__ . "/../../model/db.php";
+
 $nameError = $emailError = $phoneError = $dobError = $passwordError =
     $confirmPasswordError = $regionError = $genderError = $secretKeyError =
     $fileError = $addressError = $hasError = "";
+$fullname = $email = $phone = $dob = $region = $gender = $secret_key = $address = "";
 
-if (isset($_POST["submit"])) {
+if (isset($_POST["clear"])) {
+    $nameError = $emailError = $phoneError = $dobError = $passwordError =
+        $confirmPasswordError = $regionError = $genderError = $secretKeyError =
+        $fileError = $addressError = $hasError = "";
+    $fullname = $email = $phone = $dob = $region = $gender = $secret_key = $address = "";
+} elseif (isset($_POST["submit"])) {
     $fullname = trim($_POST["fullname"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $phone = trim($_POST["phone"] ?? "");
@@ -18,7 +27,7 @@ if (isset($_POST["submit"])) {
     if (empty($fullname)) {
         $nameError = "Full name is required.";
         $hasError = 1;
-    } elseif (!preg_match("/^[a-zA-Z ]+$/", $fullname)) {
+    } elseif (strlen($fullname) < 3 || !preg_match("/^[a-zA-Z\s.]+$/", $fullname)) {
         $nameError = "Name must contain only letters and spaces.";
         $hasError = 1;
     }
@@ -34,7 +43,7 @@ if (isset($_POST["submit"])) {
     if (empty($phone)) {
         $phoneError = "Phone number is required.";
         $hasError = 1;
-    } elseif (!preg_match("/^01[0-9]{9}$/", $phone)) {
+    } elseif (!ctype_digit($phone) || !preg_match("/^01[0-9]{9}$/", $phone)) {
         $phoneError = "Phone number must contain 11 digits starting with 01.";
         $hasError = 1;
     }
@@ -43,9 +52,14 @@ if (isset($_POST["submit"])) {
         $dobError = "Date of birth is required.";
         $hasError = 1;
     } else {
-        $birthYear = date("Y", strtotime($dob));
-        $currentYear = date("Y");
-        if (($currentYear - $birthYear) < 18) {
+        $dobParts = explode("-", $dob);
+        $birthYear = (int) date("Y", strtotime($dob));
+        $currentYear = (int) date("Y");
+        if (
+            count($dobParts) !== 3 ||
+            !checkdate((int) $dobParts[1], (int) $dobParts[2], (int) $dobParts[0]) ||
+            ($currentYear - $birthYear) < 18
+        ) {
             $dobError = "Admin must be at least 18 years old.";
             $hasError = 1;
         }
@@ -62,7 +76,7 @@ if (isset($_POST["submit"])) {
     if (empty($confirm_password)) {
         $confirmPasswordError = "Please confirm your password.";
         $hasError = 1;
-    } elseif ($confirm_password != $password) {
+    } elseif (strcmp($password, $confirm_password) !== 0) {
         $confirmPasswordError = "Passwords do not match.";
         $hasError = 1;
     }
@@ -99,8 +113,12 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     } else {
         $fileType = mime_content_type($_FILES["id_proof"]["tmp_name"]);
-        if ($fileType != "application/pdf" && $fileType != "image/jpeg" && $fileType != "image/png") {
-            $fileError = "Only PDF, JPG and PNG files are allowed.";
+        $ext = strtolower(pathinfo($_FILES["id_proof"]["name"], PATHINFO_EXTENSION));
+        $allowedMimeTypes = ["application/pdf", "image/jpeg", "image/png", "image/avif"];
+        $allowedExtensions = ["pdf", "jpg", "jpeg", "png", "avif"];
+
+        if (!in_array($fileType, $allowedMimeTypes, true) && !in_array($ext, $allowedExtensions, true)) {
+            $fileError = "Only PDF, JPG, PNG and AVIF files are allowed.";
             $hasError = 1;
         }
         if ($_FILES["id_proof"]["size"] > 2 * 1024 * 1024) {
@@ -118,7 +136,50 @@ if (isset($_POST["submit"])) {
     }
 
     if (empty($hasError)) {
-        move_uploaded_file($_FILES["id_proof"]["tmp_name"], "../../uploads/admin/" . basename($_FILES["id_proof"]["name"]));
-        header("Location: ../submit.php");
+        $mydb = new mydb();
+        $connobj = $mydb->openConn();
+
+        if ($mydb->emailExists($connobj, $email)) {
+            $emailError = "This email is already registered.";
+            $hasError = 1;
+            $mydb->closeConn($connobj);
+        } else {
+            $uploadDir = __DIR__ . "/../../uploads/admin/";
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0777, true);
+                chmod($uploadDir, 0777);
+            }
+            $cleanName = preg_replace("/[^A-Za-z0-9._-]/", "_", basename($_FILES["id_proof"]["name"]));
+            $safeFileName = time() . "_" . $cleanName;
+            $targetPath = $uploadDir . $safeFileName;
+            $dbFilePath = "uploads/admin/" . $safeFileName;
+
+            if (is_uploaded_file($_FILES["id_proof"]["tmp_name"]) && move_uploaded_file($_FILES["id_proof"]["tmp_name"], $targetPath)) {
+                $inserted = $mydb->insertAdmin(
+                    $connobj,
+                    $fullname,
+                    $email,
+                    $phone,
+                    $dob,
+                    $password,
+                    $region,
+                    $gender,
+                    $secret_key,
+                    $dbFilePath,
+                    $address
+                );
+                $mydb->closeConn($connobj);
+
+                if ($inserted) {
+                    header("Location: ../submit.php");
+                    exit();
+                } else {
+                    $fileError = "Failed to save administrator record in database.";
+                }
+            } else {
+                $mydb->closeConn($connobj);
+                $fileError = "Could not move uploaded file.";
+            }
+        }
     }
 }
