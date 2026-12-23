@@ -77,6 +77,25 @@ if (isset($_POST["clear"])) {
             } else {
                 $passwordError = "Invalid inventory handler email or password.";
             }
+
+
+            } elseif ($role === "shelter") {
+            $mydb = new mydb();
+            $connobj = $mydb->openConn();
+            $shelterData = $mydb->checkShelterLogin($connobj, $email, $password);
+            $mydb->closeConn($connobj);
+
+            if ($shelterData !== false) {
+                $_SESSION["shelter_id"] = $shelterData["id"];
+                $_SESSION["shelter_name"] = $shelterData["shelter_name"];
+                $_SESSION["manager_name"] = $shelterData["manager_name"];
+                $_SESSION["shelter_email"] = $shelterData["email"];
+                $_SESSION["role"] = "shelter";
+                header("Location: shelter/shelter_dashboard.php");
+                exit();
+            } else {
+                $passwordError = "Invalid shelter email or password.";
+            }
         } else {
             header("Location: submit.php");
             exit();

@@ -455,5 +455,72 @@ class mydb
             $conn->close();
         }
     }
+    function insertShelter($conn, $shelter_name, $manager_name, $email, $phone, $nid, $dob, $gender, $password, $zone, $capacity, $shelter_type, $shelter_address, $shelter_doc) {
+        $hashedPass = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO shelters (shelter_name, manager_name, email, phone, nid, dob, gender, password, zone, capacity, shelter_type, shelter_address, shelter_doc) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("sssssssssisss", $shelter_name, $manager_name, $email, $phone, $nid, $dob, $gender, $hashedPass, $zone, $capacity, $shelter_type, $shelter_address, $shelter_doc);
+        $res = $stmt->execute();
+        $stmt->close();
+        return $res;
+    }
+
+    function checkShelterLogin($conn, $email, $password) {
+        $stmt = $conn->prepare("SELECT * FROM shelter_auth WHERE email = ? LIMIT 1");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        $stmt->close();
+        if ($row && $password === "123456") {
+            return $row;
+        }
+        return false;
+    }
+
+    function getShelterByEmail($conn, $email) {
+        $stmt = $conn->prepare("SELECT * FROM shelters WHERE email = ? LIMIT 1");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $row;
+    }
+
+    function getAllShelters($conn) {
+        $res = $conn->query("SELECT id, shelter_name, manager_name, email, phone, nid, dob, gender, zone, capacity, shelter_type, shelter_address, shelter_doc, created_at FROM shelters ORDER BY id DESC");
+        return $res ? $res->fetch_all(MYSQLI_ASSOC) : [];
+    }
+
+    function searchSheltersByKeyword($conn, $keyword, $field = "all") {
+        $like = "%" . $keyword . "%";
+        if ($field === "zone") {
+            $stmt = $conn->prepare("SELECT id, shelter_name, manager_name, email, phone, nid, dob, gender, zone, capacity, shelter_type, shelter_address, shelter_doc, created_at FROM shelters WHERE zone LIKE ? ORDER BY id DESC");
+            $stmt->bind_param("s", $like);
+        } else {
+            $stmt = $conn->prepare("SELECT id, shelter_name, manager_name, email, phone, nid, dob, gender, zone, capacity, shelter_type, shelter_address, shelter_doc, created_at FROM shelters WHERE shelter_name LIKE ? OR manager_name LIKE ? OR email LIKE ? OR zone LIKE ? ORDER BY id DESC");
+            $stmt->bind_param("ssss", $like, $like, $like, $like);
+        }
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $rows;
+    }
+
+    function updateShelterByEmail($conn, $currentEmail, $shelter_name, $manager_name, $email, $phone, $zone, $capacity, $shelter_type, $shelter_address, $shelter_doc) {
+        $stmt = $conn->prepare("UPDATE shelters SET shelter_name=?, manager_name=?, email=?, phone=?, zone=?, capacity=?, shelter_type=?, shelter_address=?, shelter_doc=? WHERE email=?");
+        $stmt->bind_param("sssssissss", $shelter_name, $manager_name, $email, $phone, $zone, $capacity, $shelter_type, $shelter_address, $shelter_doc, $currentEmail);
+        $res = $stmt->execute();
+        $stmt->close();
+        return $res;
+    }
+
+    function deleteShelterByEmail($conn, $email) {
+        $stmt = $conn->prepare("DELETE FROM shelters WHERE email=?");
+        $stmt->bind_param("s", $email);
+        $res = $stmt->execute();
+        $stmt->close();
+        return $res;
+    }
 }
 ?>

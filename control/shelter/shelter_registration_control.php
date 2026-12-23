@@ -1,11 +1,22 @@
 <?php
+require_once __DIR__ . "/../../model/db.php";
+
 $shelterNameError = $managerNameError = $emailError = $phoneError = $zoneError = $fileError = $hasError = "";
+$dbError = "";
+
 if (isset($_POST["submit"])) {
-    $shelterName = trim($_POST["shelter_name"] ?? "");
-    $managerName = trim($_POST["manager_name"] ?? "");
-    $email = trim($_POST["email"] ?? "");
-    $phone = trim($_POST["phone"] ?? "");
-    $zone = $_POST["zone"] ?? "";
+    $shelterName    = trim($_POST["shelter_name"] ?? "");
+    $managerName    = trim($_POST["manager_name"] ?? "");
+    $email          = trim($_POST["email"] ?? "");
+    $phone          = trim($_POST["phone"] ?? "");
+    $nid            = trim($_POST["nid"] ?? "");
+    $dob            = trim($_POST["dob"] ?? "");
+    $gender         = trim($_POST["gender"] ?? "Male");
+    $password       = $_POST["password"] ?? "";
+    $zone           = $_POST["zone"] ?? "";
+    $capacity       = (int)($_POST["capacity"] ?? 100);
+    $shelterType    = trim($_POST["shelter_type"] ?? "School");
+    $shelterAddress = trim($_POST["shelter_address"] ?? "");
 
     if (empty($shelterName)) {
         $shelterNameError = "Shelter name is required.";
@@ -70,10 +81,37 @@ if (isset($_POST["submit"])) {
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0777, true);
         }
-        $targetFile = $uploadDir . basename($_FILES["shelter_doc"]["name"]);
+        $fileName = time() . "_" . basename($_FILES["shelter_doc"]["name"]);
+        $targetFile = $uploadDir . $fileName;
         move_uploaded_file($_FILES["shelter_doc"]["tmp_name"], $targetFile);
-        header("Location: ../submit.php");
-        exit();
+
+        // Save to database
+        $mydb = new mydb();
+        $connobj = $mydb->openConn();
+        $ok = $mydb->insertShelter(
+            $connobj,
+            $shelterName,
+            $managerName,
+            $email,
+            $phone,
+            $nid,
+            $dob,
+            $gender,
+            $password,
+            $zone,
+            $capacity,
+            $shelterType,
+            $shelterAddress,
+            $fileName
+        );
+        $mydb->closeConn($connobj);
+
+        if ($ok) {
+            header("Location: ../submit.php");
+            exit();
+        } else {
+            $dbError = "Failed to save shelter record. Maybe this email is already registered.";
+        }
     }
 }
 ?>
