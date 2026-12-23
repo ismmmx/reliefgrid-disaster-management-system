@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/../../model/db.php";
+
 $fullnameError = $phoneError = $emailError = $passwordError = $confirmPasswordError = "";
 $locationError = $familyError = $aidError = $statusError = $urgencyError = $hasError = "";
 
@@ -19,7 +21,6 @@ if (isset($_POST["submit"])) {
     $emergency_aid = $_POST["emergency_aid"] ?? [];
     $shelter_status = trim($_POST["shelter_status"] ?? "");
 
-    // 1. Full Name validation (empty, strlen, preg_match)
     if (empty($fullname)) {
         $fullnameError = "Name cannot be empty";
         $hasError = 1;
@@ -28,7 +29,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 2. Phone Number validation (empty, ctype_digit, strlen)
     if (empty($phone)) {
         $phoneError = "Phone number cannot be empty";
         $hasError = 1;
@@ -37,7 +37,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 3. Email validation (empty, filter_var)
     if (empty($email)) {
         $emailError = "Email cannot be empty";
         $hasError = 1;
@@ -46,7 +45,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 4. Password validation (empty, strlen, preg_match)
     if (empty($password)) {
         $passwordError = "Password cannot be empty";
         $hasError = 1;
@@ -55,7 +53,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 5. Confirm Password validation (empty, match check)
     if (empty($confirm_password)) {
         $confirmPasswordError = "Please confirm your password";
         $hasError = 1;
@@ -64,7 +61,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 6. Affected Location validation (empty, strlen, preg_match)
     if (empty($location)) {
         $locationError = "Current location/area cannot be empty";
         $hasError = 1;
@@ -73,7 +69,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 7. Family Size validation (empty, ctype_digit)
     if (empty($familysize)) {
         $familyError = "Family size is required";
         $hasError = 1;
@@ -82,7 +77,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 8. Emergency Aid Checkboxes validation (empty, in_array)
     $allowedAid = ["food", "medical", "shelter", "rescue"];
     if (empty($emergency_aid) || !is_array($emergency_aid)) {
         $aidError = "Select at least one emergency assistance type";
@@ -97,7 +91,6 @@ if (isset($_POST["submit"])) {
         }
     }
 
-    // 9. Shelter Status Radio validation (empty, in_array)
     $allowedStatus = ["at_home", "in_shelter", "displaced", "need_rescue"];
     if (empty($shelter_status)) {
         $statusError = "Please select your current shelter/safety status";
@@ -107,7 +100,6 @@ if (isset($_POST["submit"])) {
         $hasError = 1;
     }
 
-    // 10. Urgency Level Dropdown validation (empty, in_array)
     $allowedUrgency = ["low", "medium", "high", "critical"];
     if (empty($urgency)) {
         $urgencyError = "Please select an emergency urgency level";
@@ -118,7 +110,36 @@ if (isset($_POST["submit"])) {
     }
 
     if (empty($hasError)) {
-        header("Location: ../submit.php");
-        exit();
+        $mydb = new mydb();
+        $connobj = $mydb->openConn();
+
+        if ($mydb->emergencyEmailExists($connobj, $email)) {
+            $emailError = "This email is already registered.";
+            $hasError = 1;
+            $mydb->closeConn($connobj);
+        } else {
+            $emergencyAidList = implode(",", $emergency_aid);
+            $inserted = $mydb->insertEmergencyRequest(
+                $connobj,
+                $fullname,
+                $phone,
+                $email,
+                $password,
+                $location,
+                $familysize,
+                $urgency,
+                $shelter_status,
+                $emergencyAidList,
+                $notes
+            );
+            $mydb->closeConn($connobj);
+
+            if ($inserted) {
+                header("Location: ../../view/login.php");
+                exit();
+            } else {
+                $emailError = "Failed to save emergency request. Please try again.";
+            }
+        }
     }
 }
